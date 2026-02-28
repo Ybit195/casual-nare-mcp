@@ -1,0 +1,33 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "casual-nare-mcp"
+version = "0.1.0"
+description = "Japanese content style engine MCP server — CASUAL NARE 5.0 & AI success article template"
+readme = "README.md"
+license = { text = "MIT" }
+requires-python = ">=3.10"
+keywords = ["mcp", "japanese", "writing", "style-guide", "content", "ai"]
+classifiers = [
+    "Development Status :: 3 - Alpha",
+    "Intended Audience :: Developers",
+    "License :: OSI Approved :: MIT License",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+]
+dependencies = [
+    "mcp[cli]>=1.0.0",
+]
+
+[project.scripts]
+casual-nare-mcp = "casual_nare_mcp.server:main"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/casual_nare_mcp"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
